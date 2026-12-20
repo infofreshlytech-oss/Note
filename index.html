@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en" data-theme="light" data-theme-pref="system" data-editor-font="serif">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Notepad — Personal Notes</title>
+    <meta
+      name="description"
+      content="A calm, private, offline-first notepad. Your notes stay on your device, saved automatically."
+    />
+    <meta name="theme-color" content="#ECE8E0" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="application-name" content="Notepad" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-title" content="Notepad" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/svg+xml" href="/logo.svg" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <script>
+      // Apply the saved theme and editor typography before first paint to avoid a flash.
+      (function () {
+        try {
+          var root = document.documentElement;
+          var boot = JSON.parse(localStorage.getItem('notepad:boot') || 'null') || {};
+          var pref = boot.theme === 'light' || boot.theme === 'dark' || boot.theme === 'system' ? boot.theme : 'system';
+          var dark =
+            pref === 'dark' ||
+            (pref === 'system' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+          var theme = dark ? 'dark' : 'light';
+          root.setAttribute('data-theme', theme);
+          root.setAttribute('data-theme-pref', pref);
+          root.setAttribute('data-editor-font', boot.editorFont === 'sans' ? 'sans' : 'serif');
+          var size = Number(boot.fontSize);
+          if (isFinite(size)) {
+            size = Math.min(24, Math.max(14, Math.round(size)));
+            root.style.setProperty('--editor-font-size', size + 'px');
+          }
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', theme === 'dark' ? '#171715' : '#ECE8E0');
+        } catch (error) {
+          /* localStorage can be unavailable; defaults above still apply. */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <noscript>
+      <div style="padding: 48px; font-family: system-ui, sans-serif; text-align: center; color: #26241f">
+        <h1 style="font-size: 22px; margin-bottom: 8px">Notepad needs JavaScript</h1>
+        <p>Please enable JavaScript in your browser to write and save notes.</p>
+      </div>
+    </noscript>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

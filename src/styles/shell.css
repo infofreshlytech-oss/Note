@@ -1,0 +1,200 @@
+/* ==========================================================================
+   App shell — three panels on wide screens, two in the middle, one on phones
+   ========================================================================== */
+
+.app {
+  position: relative;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr);
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  overflow: hidden;
+  background: var(--bg);
+}
+
+.app > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.sidebar-slot {
+  width: var(--sidebar-w);
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar-slot .sidebar {
+  border-right: 0;
+}
+
+.app[data-layout='wide'] {
+  grid-template-columns: auto var(--library-w) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* Without the sidebar slot the library must stay in its own fixed column. */
+.app[data-layout='wide'][data-sidebar='collapsed'] {
+  grid-template-columns: var(--library-w) minmax(0, 1fr);
+}
+
+.app[data-layout='medium'] {
+  grid-template-columns: minmax(300px, 344px) minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+.app[data-layout='narrow'] {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+}
+
+/* Single-pane layout swaps the library and the editor in the same cell. */
+.app[data-layout='narrow'] > .library-panel,
+.app[data-layout='narrow'] > .editor-slot {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.app[data-layout='narrow'][data-pane='editor'] > .library-panel {
+  display: none;
+}
+
+.app[data-layout='narrow'][data-pane='list'] > .editor-slot {
+  display: none;
+}
+
+/* ==========================================================================
+   Navigation drawer (small screens)
+   ========================================================================== */
+
+.drawer-layer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+}
+
+.drawer-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--backdrop);
+  animation: fade-in var(--dur) ease both;
+}
+
+.drawer-panel {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  width: min(296px, 86vw);
+  height: 100%;
+  background: var(--bg-sidebar);
+  border-right: 1px solid var(--border);
+  box-shadow: var(--shadow-lg);
+  animation: slide-in-left 0.22s var(--ease) both;
+  overflow: hidden;
+}
+
+.drawer-panel:focus {
+  outline: none;
+}
+
+.drawer-panel .sidebar {
+  width: 100%;
+  border-right: 0;
+}
+
+/* ==========================================================================
+   Splash & fatal error screens
+   ========================================================================== */
+
+.splash {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  height: 100vh;
+  height: 100dvh;
+  background: var(--bg);
+  color: var(--text);
+}
+
+.splash-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.splash-name {
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.splash-loader {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--border-strong);
+  border-top-color: var(--accent);
+  animation: spin 0.85s linear infinite;
+}
+
+.fatal {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding: 24px;
+  background: var(--bg);
+  overflow-y: auto;
+}
+
+.fatal-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 470px;
+  padding: 32px 30px 30px;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  background: var(--bg-elevated);
+  box-shadow: var(--shadow-md);
+}
+
+.fatal-card .empty-icon {
+  margin-bottom: 6px;
+}
+
+.fatal-title {
+  font-size: 20px;
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--text);
+}
+
+.fatal-text {
+  font-size: 14px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+}
+
+.fatal-detail {
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  line-height: 1.5;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+
+.fatal-card .btn {
+  margin-top: 10px;
+}
