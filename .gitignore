@@ -6,6 +6,9 @@ dist/
 dist-ssr/
 dev-dist/
 
+# Vercel CLI link metadata
+.vercel/
+
 # Logs
 *.log
 npm-debug.log*
